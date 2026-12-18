@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Daily Briefing</title>
+<style>
+  :root {
+    --paper: #f6f1e7; --card: #fbf8f1; --ink: #1d1b18; --soft: #5c564d;
+    --rule: #1d1b18; --hair: #cfc6b4; --accent: #8a1c1c; --ok: #1f5f3a; --okbg: #e3efe5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #17161a; --card: #1f1e23; --ink: #ece7dc; --soft: #a9a294;
+      --rule: #ece7dc; --hair: #3a3840; --accent: #e08a7a; --ok: #8fd0a6; --okbg: #20352a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif; font-size: 18px; line-height: 1.6;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px 60px; }
+  a { color: inherit; }
+
+  .masthead { text-align: center; border-bottom: 4px double var(--rule); padding-bottom: 12px; }
+  .masthead .small {
+    font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--soft);
+  }
+  .masthead h1 {
+    margin: 4px 0 2px; font-size: clamp(38px, 7vw, 68px); line-height: 1.05;
+    font-weight: 700; letter-spacing: -.01em; text-wrap: balance;
+  }
+
+  .daybar {
+    display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap;
+    padding: 12px 0; border-bottom: 1px solid var(--rule);
+    font-family: "Segoe UI", Arial, sans-serif; font-size: 15px;
+  }
+  .daybar button, .daybar select {
+    font: inherit; color: var(--ink); background: var(--card);
+    border: 1px solid var(--hair); border-radius: 6px; padding: 8px 14px; cursor: pointer;
+  }
+  .daybar button:disabled { opacity: .4; cursor: default; }
+  .daybar button:hover:not(:disabled), .daybar select:hover { border-color: var(--ink); }
+  .daybar .today { font-weight: 600; }
+
+  .topline { margin: 26px auto 8px; max-width: 800px; text-align: center; font-size: 22px; font-style: italic; text-wrap: pretty; }
+  .note { max-width: 800px; margin: 0 auto 10px; text-align: center; color: var(--soft); font-size: 15px; }
+
+  .kicker {
+    font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; font-weight: 700;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+  }
+  .story h2 { margin: 6px 0 10px; line-height: 1.2; text-wrap: balance; }
+  .story p { margin: 0 0 12px; }
+  .label { font-family: "Segoe UI", Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); display: block; margin-bottom: 2px; }
+  .matters { border-left: 3px solid var(--accent); padding-left: 14px; }
+
+  .lead { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .lead h2 { font-size: clamp(28px, 4.4vw, 42px); }
+  .lead .body { columns: 2 320px; column-gap: 36px; }
+  .lead .body > * { break-inside: avoid; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 36px; }
+  .grid .story { padding: 24px 0; border-bottom: 1px solid var(--hair); }
+  .grid .story h2 { font-size: 25px; }
+
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; font-family: "Segoe UI", Arial, sans-serif; }
+  .more {
+    display: inline-block; text-decoration: none; font-size: 15px; font-weight: 600;
+    background: var(--ink); color: var(--paper); padding: 9px 16px; border-radius: 6px;
+  }
+  .more:hover { opacity: .85; }
+  .check { font-size: 13px; font-weight: 600; color: var(--ok); background: var(--okbg); padding: 5px 10px; border-radius: 999px; }
+  .bg { font-size: 13px; color: var(--soft); border: 1px solid var(--hair); padding: 4px 10px; border-radius: 999px; }
+  .sources { margin-top: 10px; font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; color: var(--soft); }
+  .sources a { text-decoration: underline; text-underline-offset: 2px; }
+
+  .box { margin-top: 34px; background: var(--card); border: 1px solid var(--hair); border-top: 4px solid var(--rule); padding: 20px 24px; }
+  .box h3 { margin: 0 0 10px; font-size: 24px; }
+  .box ol { margin: 0; padding-left: 22px; }
+  .box li { margin-bottom: 8px; }
+
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--hair); font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; color: var(--soft); }
+  footer p { margin: 0 0 8px; }
+  .empty { text-align: center; padding: 60px 0; color: var(--soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="small">Morning edition</div>
+    <h1>The Daily Briefing</h1>
+    <div class="small" id="dateline"></div>
+  </header>
+
+  <nav class="daybar" aria-label="Choose a day">
+    <button id="older" type="button">&larr; Earlier day</button>
+    <select id="pick" aria-label="Pick a date"></select>
+    <button id="newer" type="button">Later day &rarr;</button>
+    <button id="latest" type="button" class="today">Today's edition</button>
+  </nav>
+
+  <main id="page"></main>
+
+  <footer>
+    <p><strong>How this is checked.</strong> A story appears only if the article was opened and read, and it is backed by an official source (a government, company or university page) or by two separate news outlets that did their own reporting. Anything that could not be confirmed is left out and listed below. "More information" opens the original source so you can judge it yourself.</p>
+    <p id="leftout"></p>
+  </footer>
+</div>
+
+<script id="data" type="application/json">[{
+  "date": "2026-12-18",
+  "dateLong": "Friday, December 18, 2026",
+  "topLine": "George Mason announced new AI programs with Microsoft and Google this week, and the Federal Reserve raised interest rates again earlier this month.",
+  "note": "Starter edition with three stories, each read from its official source. Tomorrow's edition is the first full one.",
+  "stories": [
+    {
+      "section": "George Mason",
+      "headline": "George Mason and Microsoft partner on AI training and a student-run security center",
+      "happened": "George Mason University and Microsoft say they are working together to build an AI-ready workforce in the Washington region. The plans were discussed at a public talk at Fuse at Mason Square in Arlington on Friday, December 11, attended by about 120 people. They cover training, research and new pathways for students, faculty, staff, alumni and local businesses.",
+      "details": "According to GMU, Microsoft's support has already put Microsoft 365 Copilot (Microsoft's AI assistant) in place, with the premium version licensed for more than 80% of faculty and staff. Researchers get access to about 11,000 AI language models through Microsoft Foundry. Copilot is paired with PatriotAI, a custom platform GMU built with Microsoft and Cloudforce. President Gregory Washington named four priorities: student success, innovation in the future of work, changing how the university itself runs, and regional job training.\n\n\"We are preparing our students not only to use these technologies but to question them, to shape them, to govern them, and to lead with them,\" Washington said.",
+      "context": "GMU says the partnership began a few years ago to strengthen its technology and give students AI and cybersecurity opportunities, and that about 300 George Mason graduates work at Microsoft. This fall the two enrolled a first group in a year-long AI Student Ambassador Program and took applications for a student-run Security Operations Center, a team that watches for and responds to cyberattacks.",
+      "next": "The Security Operations Center opens in January 2027. Undergraduates there will investigate security alerts and phishing campaigns using Microsoft's security tools. Microsoft's Hether Danforth said the next step is turning the plans into a concrete roadmap. The article gives no application deadlines.",
+      "matters": "These are on-campus ways to add AI and cybersecurity experience to your resume, using tools many employers already run. The 300 GMU graduates at Microsoft also show a real hiring path from your school.",
+      "verified": "Official source",
+      "background": false,
+      "sources": [
+        { "name": "GMU News", "date": "Dec 14", "url": "https://www.gmu.edu/news/2026-12/george-mason-and-microsoft-partner-improve-access-technology-students-researchers-and" }
+      ]
+    },
+    {
+      "section": "George Mason",
+      "headline": "GMU is among the first universities in Google's student ambassador program",
+      "happened": "George Mason is among the first universities in the country to take part in Google's new U.S. Student Ambassador Program, which connects college students with Google's latest AI tools and the teams building them. GMU has two ambassadors: Fehmaan Ali Khan, a computer science senior, and Pierce Keo-Yann, an accounting major.",
+      "details": "The two founded the Gemini Campus Club in October, a student organization backed by Google, with Khan as president. GMU says it has more than 100 members. Its fall events included a resume workshop, a build-a-thon using the Gemini app, and a finals study hall. Ambassadors send Google weekly reports on students' experiences and questions and sit in on sessions about upcoming Google products.\n\n\"The goal is for students to leave knowing how to use AI well, and also to understand when not to trust it,\" Khan said.",
+      "context": "Khan was one of 15 Google Student Ambassadors featured on Google's official blog in October, and he attended a three-day kickoff at Google's Bay View campus in California.",
+      "next": "Khan hopes to hold more workshops in the spring, get involved with PatriotHacks, and arrange contact with Google employees. The article does not say how to apply to be an ambassador.",
+      "matters": "One of the two ambassadors is a business student, so this is not only for engineers. The club is open on campus now, and it plans to work with PatriotHacks.",
+      "verified": "Official source",
+      "background": false,
+      "sources": [
+        { "name": "GMU News", "date": "Dec 15", "url": "https://www.gmu.edu/news/2026-12/george-mason-students-position-university-forefront-googles-new-ambassador-program" }
+      ]
+    },
+    {
+      "section": "Economy",
+      "headline": "The Fed raised interest rates by a quarter point",
+      "happened": "On December 9 the Federal Reserve, the U.S. central bank, raised its main interest rate by a quarter of a percentage point. Its target for the federal funds rate, the rate banks charge each other overnight, is now a range of 4% to 4.25%. The change took effect December 10.",
+      "details": "The Fed's Board voted unanimously for two related moves: raising the rate it pays banks on their reserves to 4.15%, and raising the primary credit rate, which is what banks pay to borrow directly from the Fed, by a quarter point to 4.25%.",
+      "context": "The federal funds rate works its way into what banks charge on credit cards, car loans, student loans and business loans. The page read here is the Fed's implementation note, which carries out the decision; the reasons for the decision are in the Fed's separate statement of the same day, which was not read for this edition.",
+      "next": "The Fed says the new rates stay in place until it decides otherwise. The note does not give the date of its next meeting.",
+      "matters": "Higher rates make loans and credit cards cost more. They also tend to make companies more careful about spending and hiring, which can affect internship and entry-level openings.",
+      "verified": "Official source",
+      "background": true,
+      "sources": [
+        { "name": "Federal Reserve", "date": "Dec 9", "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm" }
+      ]
+    }
+  ],
+  "lookInto": [
+    { "text": "Find out how to join GMU's student-run Security Operations Center (opens January 2027) and the Microsoft AI Student Ambassador Program; the article does not give deadlines, so check with the university.", "url": "https://www.gmu.edu/news/2026-12/george-mason-and-microsoft-partner-improve-access-technology-students-researchers-and" },
+    { "text": "Look up the Gemini Campus Club and its spring events; it plans to work with PatriotHacks.", "url": "https://www.gmu.edu/news/2026-12/george-mason-students-position-university-forefront-googles-new-ambassador-program" }
+  ],
+  "leftOut": "From this morning's briefing: the defense policy bill vote, the stopgap funding bill, the Deloitte payroll breach, the contractor whistleblower bill, the Leidos Ashburn layoffs and the post-quantum encryption rules. Each rested on a tracker, a roundup, a single outlet or an article that was not opened, so none meets the new checks yet."
+}]</script>
+<script>
+(function () {
+  var days = [];
+  try { days = JSON.parse(document.getElementById('data').textContent) || []; } catch (e) { days = []; }
+  days.sort(function (a, b) { return a.date < b.date ? 1 : -1; });   // newest first
+
+  var page = document.getElementById('page');
+  var pick = document.getElementById('pick');
+  var older = document.getElementById('older');
+  var newer = document.getElementById('newer');
+  var latest = document.getElementById('latest');
+  var at = 0;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : null; }
+  function link(text, url, cls) {
+    var a = el('a', cls, text);
+    a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    return a;
+  }
+
+  function story(s, isLead) {
+    var art = el('article', 'story');
+    art.appendChild(el('div', 'kicker', s.section || 'News'));
+    art.appendChild(el('h2', null, s.headline));
+    var body = el('div', 'body');
+    function block(label, text, cls) {
+      if (!text) return;
+      String(text).split(/\n\s*\n/).forEach(function (para, i) {
+        var p = el('p', cls);
+        if (i === 0) p.appendChild(el('span', 'label', label));
+        p.appendChild(document.createTextNode(para.trim()));
+        body.appendChild(p);
+      });
+    }
+    block('What happened', s.happened || '');
+    block('The details', s.details);
+    block('Background', s.context);
+    block('What happens next', s.next);
+    block('Why it matters to you', s.matters, 'matters');
+    art.appendChild(body);
+
+    var srcs = (s.sources || []).filter(function (x) { return safeUrl(x.url); });
+    var meta = el('div', 'meta');
+    if (srcs.length) meta.appendChild(link('More information \u2192', srcs[0].url, 'more'));
+    if (s.verified) meta.appendChild(el('span', 'check', '\u2713 ' + s.verified));
+    if (s.background) meta.appendChild(el('span', 'bg', 'Background, not new today'));
+    art.appendChild(meta);
+
+    if (srcs.length) {
+      var line = el('div', 'sources');
+      line.appendChild(document.createTextNode('Sources: '));
+      srcs.forEach(function (x, i) {
+        if (i) line.appendChild(document.createTextNode(' \u00b7 '));
+        line.appendChild(link(x.name + (x.date ? ' (' + x.date + ')' : ''), x.url));
+      });
+      art.appendChild(line);
+    }
+    if (isLead) art.className += ' lead';
+    return art;
+  }
+
+  function show(i) {
+    at = i;
+    page.textContent = '';
+    var d = days[i];
+    document.getElementById('leftout').textContent = '';
+    if (!d) {
+      document.getElementById('dateline').textContent = '';
+      page.appendChild(el('p', 'empty', 'No briefings yet. The first one arrives tomorrow morning.'));
+      older.disabled = newer.disabled = latest.disabled = true;
+      return;
+    }
+    document.getElementById('dateline').textContent = d.dateLong || d.date;
+    document.title = 'The Daily Briefing \u2013 ' + (d.dateLong || d.date);
+    if (d.topLine) page.appendChild(el('p', 'topline', d.topLine));
+    if (d.note) page.appendChild(el('p', 'note', d.note));
+
+    var list = d.stories || [];
+    if (!list.length) page.appendChild(el('p', 'empty', 'Nothing passed the checks today.'));
+    if (list.length) page.appendChild(story(list[0], true));
+    if (list.length > 1) {
+      var grid = el('section', 'grid');
+      list.slice(1).forEach(function (s) { grid.appendChild(story(s, false)); });
+      page.appendChild(grid);
+    }
+
+    if (d.lookInto && d.lookInto.length) {
+      var box = el('section', 'box');
+      box.appendChild(el('h3', null, 'Worth looking into'));
+      var ol = el('ol');
+      d.lookInto.forEach(function (t) {
+        var li = el('li', null, t.text + ' ');
+        if (safeUrl(t.url)) li.appendChild(link('More information \u2192', t.url));
+        ol.appendChild(li);
+      });
+      box.appendChild(ol);
+      page.appendChild(box);
+    }
+    if (d.leftOut) document.getElementById('leftout').textContent = 'Left out of this edition: ' + d.leftOut;
+
+    pick.value = String(i);
+    older.disabled = i >= days.length - 1;
+    newer.disabled = i <= 0;
+    latest.disabled = i === 0;
+    window.scrollTo(0, 0);
+  }
+
+  days.forEach(function (d, i) {
+    var o = el('option', null, d.dateLong || d.date);
+    o.value = String(i);
+    pick.appendChild(o);
+  });
+  pick.onchange = function () { show(Number(pick.value)); };
+  older.onclick = function () { if (at < days.length - 1) show(at + 1); };
+  newer.onclick = function () { if (at > 0) show(at - 1); };
+  latest.onclick = function () { show(0); };
+  show(0);
+})();
+</script>
+</body>
+</html>
