@@ -87,6 +87,30 @@
   footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--hair); font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; color: var(--soft); }
   footer p { margin: 0 0 8px; }
   .empty { text-align: center; padding: 60px 0; color: var(--soft); }
+
+  .tabs { display: flex; justify-content: center; gap: 0; border-bottom: 1px solid var(--rule); font-family: "Segoe UI", Arial, sans-serif; }
+  .tabs button {
+    font: inherit; font-size: 15px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--soft); background: none; border: 0; border-bottom: 3px solid transparent;
+    padding: 12px 22px; cursor: pointer;
+  }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button.on { color: var(--ink); border-bottom-color: var(--accent); }
+  [hidden] { display: none !important; }
+
+  .rnote { max-width: 800px; margin: 22px auto 6px; text-align: center; color: var(--soft); font-size: 15px; }
+  .entry { margin-top: 22px; background: var(--card); border: 1px solid var(--hair); border-top: 4px solid var(--rule); }
+  .entry > summary { cursor: pointer; padding: 18px 24px; list-style: none; }
+  .entry > summary::-webkit-details-marker { display: none; }
+  .entry > summary h2 { margin: 4px 0 4px; font-size: 27px; line-height: 1.2; text-wrap: balance; }
+  .entry > summary .sum { margin: 0; color: var(--soft); font-size: 16px; }
+  .entry > summary .hint { font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; color: var(--soft); }
+  .entry[open] > summary .hint { display: none; }
+  .entry .inner { padding: 0 24px 20px; border-top: 1px solid var(--hair); }
+  .entry h3 { margin: 20px 0 8px; font-size: 20px; }
+  .entry p { margin: 0 0 10px; }
+  .entry ul, .entry ol { margin: 0 0 10px; padding-left: 22px; }
+  .entry li { margin-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -97,19 +121,31 @@
     <div class="small" id="dateline"></div>
   </header>
 
-  <nav class="daybar" aria-label="Choose a day">
-    <button id="older" type="button">&larr; Earlier day</button>
-    <select id="pick" aria-label="Pick a date"></select>
-    <button id="newer" type="button">Later day &rarr;</button>
-    <button id="latest" type="button" class="today">Today's edition</button>
+  <nav class="tabs" id="tabs" aria-label="Sections" hidden>
+    <button id="tabNews" type="button" class="on">News</button>
+    <button id="tabResearch" type="button">My Research</button>
   </nav>
 
-  <main id="page"></main>
+  <div id="newsView">
+    <nav class="daybar" aria-label="Choose a day">
+      <button id="older" type="button">&larr; Earlier day</button>
+      <select id="pick" aria-label="Pick a date"></select>
+      <button id="newer" type="button">Later day &rarr;</button>
+      <button id="latest" type="button" class="today">Today's edition</button>
+    </nav>
 
-  <footer>
-    <p><strong>How this is checked.</strong> A story appears only if the article was opened and read, and it is backed by an official source (a government, company or university page) or by two separate news outlets that did their own reporting. Anything that could not be confirmed is left out and listed below. "More information" opens the original source so you can judge it yourself.</p>
-    <p id="leftout"></p>
-  </footer>
+    <main id="page"></main>
+
+    <footer>
+      <p><strong>How this is checked.</strong> A story appears only if the article was opened and read, and it is backed by an official source (a government, company or university page) or by two separate news outlets that did their own reporting. Anything that could not be confirmed is left out and listed below. "More information" opens the original source so you can judge it yourself.</p>
+      <p id="leftout"></p>
+    </footer>
+  </div>
+
+  <div id="researchView" hidden>
+    <p class="rnote">Research done for you on request: people, companies and meetings. This tab is kept on this computer only and is not part of the page on your phone.</p>
+    <div id="research"></div>
+  </div>
 </div>
 
 <script id="data" type="application/json">[{
@@ -383,7 +419,82 @@
     { "text": "Interview prep: write one short example each for problem solving, teamwork and written communication, the top three resume skills in the NACE survey.", "url": "https://www.naceweb.org/research/reports/job-outlook/2027/" }
   ],
   "leftOut": "Left out because the original document could not be opened: the settlement placing new limits on federal layoffs (the court filing was too large to open) and the Quest Diagnostics data breach said to affect 2.45 million people (the SEC filing was not found). Left out because only one outlet or one wire story was read: the planned 2027 pay freeze for most federal workers, Virginia Railway Express's budget with a fare increase and fewer trains, a Vienna contractor's stated plan to hire 1,000 people in 2027, the grid operator's warning about cutting power to data centers next summer, and the Virginia governor's proposed budget changes. The Defense Department contract announcements page would not open."
+},{
+  "date": "2026-12-22",
+  "dateLong": "Tuesday, December 22, 2026",
+  "topLine": "The Small Business Administration removed 111 companies from its 8(a) contracting program and barred 250 more from new no-bid awards, and Congress sent the President a bill that tightens the rules on selling advanced AI chips abroad.",
+  "note": "Four stories. One is marked as background because it is more than 48 hours old but was not covered here before. No days were missed, so there are no catch-up editions. Several other stories were checked and left out; see the end.",
+  "stories": [
+    {
+      "section": "Government contracting",
+      "headline": "SBA removes 111 companies from the 8(a) program and bars 250 more from new no-bid awards",
+      "happened": "The Small Business Administration (SBA) announced on Monday, December 21 that it has terminated 111 firms from its 8(a) Business Development Program. The agency says those firms failed to submit required annual compliance reports. It also barred another 250 firms from receiving new sole-source 8(a) awards, saying they did not meet mandatory business activity targets. Washington Technology, a trade publication for government contractors, reported on the announcement on Tuesday, December 22.",
+      "details": "According to the SBA release, the business activity targets require a minimum share of a firm's revenue to come from outside the 8(a) program, and that share rises for firms in the program's later, transitional stage. The SBA says 8(a) firms must send in a yearly review package that certifies they are still eligible, with documents that include personal financial information and records of asset transfers, payments to owners and related parties, agent fees, and performance on 8(a) contracts.\n\nThe release says set-aside and sole-source contracts open to 8(a) firms totaled nearly $25 billion in fiscal year 2025. The SBA describes the 111 terminations as a first \"in recent history.\"\n\nSBA Administrator Kelly Loeffler said in the release that the previous administration ignored firms that did not cooperate with annual reviews and issued waivers to firms that missed program requirements. \"We are taking immediate action against those that are abusing the program,\" she said. These are the agency's own statements. Neither source names the firms, and neither includes a response from the firms or from officials of the previous administration.",
+      "context": "The SBA describes 8(a) as a nine-year program for small businesses it considers socially and economically disadvantaged. It offers counseling and training and gives access to federal contracts. A set-aside contract is one that only certain kinds of businesses may compete for. A sole-source award is given to one company without competition.\n\nThe release lists earlier steps this year: in February the SBA began termination proceedings against 154 Washington, DC-based 8(a) firms; in March it began proceedings against 628 firms that it says refused to turn over three years of financial data; and in October it referred nearly 700 terminated firms to the General Services Administration for a review of their past contract awards. The release's subtitle says further reviews are ongoing.",
+      "matters": "Many small and mid-size government contractors in the Washington area are, or once were, 8(a) firms, and larger contractors often team with them. If you intern at a contractor, the compliance paperwork and revenue rules described here are the kind of work a business or MIS intern may be asked to help with. It is also a current example of how fast contracting rules can change a company's prospects.",
+      "verified": "Official source (SBA news release 26-125, read in full) + Washington Technology article read in full",
+      "background": false,
+      "sources": [
+        { "name": "Small Business Administration", "date": "Dec 21", "url": "https://legacy.sba.gov/article/2026/12/21/sba-terminates-111-8a-firms-suspends-250-firms-sole-source-contracting-due-noncompliance" },
+        { "name": "Washington Technology", "date": "Dec 22", "url": "https://washingtontechnology.com/contracts/2026/12/sba-terminates-8-status-111-small-businesses/417949/" }
+      ]
+    },
+    {
+      "section": "Technology and trade",
+      "headline": "Congress sends the President a bill tightening controls on exports of advanced AI chips",
+      "happened": "The House of Representatives passed the Export Controls Modernization Act of 2026 (S. 6088) on Monday, December 21. The House Clerk's record shows the vote was 331 to 0, with 101 members not voting. Nextgov/FCW reported that the Senate had approved the bill by unanimous consent early on Sunday. The bill now goes to President Trump. None of the sources read says whether he has signed it.",
+      "details": "The bill text on Congress.gov requires a government license to export certain advanced chips, the kind designed or marketed for data centers, to any company located or headquartered in a \"country of concern,\" a list that the text says includes Hong Kong and Macau. Blanket \"general\" licenses are not allowed. At least 15 days before approving such a license, the Commerce Department must send the application to two committees of Congress, along with certifications, including that there is enough supply for customers in the United States. For the most powerful chips, which the bill calls \"restricted,\" licenses to companies located in a country of concern must be denied.\n\nA second part tells the Commerce and State Departments to list key chipmaking equipment within 90 days and to seek matching controls from allied countries that make such equipment. That part expires after five years.\n\nA third part requires, within one year, that covered chips sent abroad be protected by a \"chip security mechanism\" that can show they have not been illegally diverted. Nextgov/FCW described this as requiring location-tracking technology. The bill text is broader: it lists on-site audits, attestations by a US-headquartered company and ping-based location checks as options, and it says the rules may not require a kill switch or a location feature that needs physical changes to the hardware.",
+      "context": "Export controls are rules on what technology US companies may sell abroad, and to whom. Nextgov/FCW reports that the package combines three earlier bills, the AI OVERWATCH Act, the Chip Security Act and the MATCH Act, which were first part of the stalled defense policy bill. Both Nextgov/FCW and Reuters tie the bill's speed to allegations that advanced chips were diverted to China and to questions about Nvidia and its chief executive, Jensen Huang. Nextgov/FCW reports that Commerce Secretary Howard Lutnick testified to Congress last week about his department's handling of export controls. \"We need to pass the strongest export control laws in American history,\" Sen. Jim Banks said at that hearing, according to Nextgov/FCW. Neither article includes a response from Nvidia. Congress.gov lists Sen. Tom Cotton as the sponsor.",
+      "next": "The bill needs the President's signature to become law. If it is signed, the text sets deadlines counted from that date: 60 days for one set of regulations, 90 days for the equipment list, and one year for the chip security rule.",
+      "matters": "This is a clear case of government rules reshaping a technology business, which is a core topic in MIS and in government contracting. Chip supply affects the data centers that are a large part of Northern Virginia's economy, and the tracking and reporting duties in the bill are compliance work that business and IT staff carry out. It is a strong current example for an interview with a technology, consulting or defense employer.",
+      "verified": "Official sources (House Clerk roll call 382; enrolled bill text on Congress.gov, sections 2, 3 and 4 read in large part, not every page) + 2 outlets read in full (Nextgov/FCW and a Reuters report)",
+      "background": false,
+      "sources": [
+        { "name": "Nextgov/FCW", "date": "Dec 21", "url": "https://www.nextgov.com/artificial-intelligence/2026/12/congress-passes-ai-chip-export-controls-package/417940/" },
+        { "name": "Congress.gov (bill text)", "date": "Dec 21", "url": "https://www.congress.gov/bill/119th-congress/senate-bill/6088/text" },
+        { "name": "Clerk of the House (roll call votes)", "date": "Dec 21", "url": "https://clerk.house.gov/Votes" },
+        { "name": "Reuters via Virginia Business", "date": "Dec 21", "url": "https://virginiabusiness.com/us-house-of-representatives-approves-chips-export-control-legislation/" }
+      ]
+    },
+    {
+      "section": "Northern Virginia transport",
+      "headline": "Metro's budget proposes higher fares either way, and Northern Virginia leaders worry state funding will come too late",
+      "happened": "FFXnow reported on Monday, December 21 that Northern Virginia leaders fear Virginia may not commit its share of new Metro funding in time. Fairfax County Supervisor Walter Alcorn raised the concern at the December 3 meeting of the Northern Virginia Transportation Commission. Separately, Metro General Manager Randy Clarke presented his proposed budget for fiscal year 2028 to Metro's board on December 10. Metro's release says the agency faces a $132 million operating budget shortfall and lays out two paths, one with new regional funding and one without.",
+      "details": "The funding plan is called DMVMoves. Metro's release says it would provide $460 million in new funding a year from the District of Columbia, Maryland and Virginia starting in fiscal year 2029, growing 3% a year. FFXnow reports that Virginia's share is about $136 million a year starting in July 2028.\n\nWith the funding, Metro says it would keep current rail and bus service and raise base fares 11%, moving the fare range from $2.25-$6.75 to $2.50-$7.50. Metro says this would be the first fare increase in three years. Without the funding, the board would consider options that include a 22% fare increase, with a minimum fare of $2.75 and a maximum of $8.25, less frequent rail service on all six lines, bus route cuts, and staffing reductions.\n\nFFXnow reports that some state officials have talked of acting in the legislative session that runs from January to March 2028. \"We have to adopt our [fiscal year 2029] budgets in the spring of 2028, so there's really not time for us to wait to see what the General Assembly does,\" Alcorn said. He said Fairfax County could see a real estate tax rate increase of 2 cents per $100 of assessed value if it pays its share from the county budget.",
+      "context": "Metro is the Washington Metropolitan Area Transit Authority, which runs the region's rail and bus system. FFXnow reports that Maryland and DC have also not yet settled how they will pay their shares, and that without them the whole plan could collapse. Kate Garman Burns, who represents the state on the commission's board, said finding the money in the coming session \"will be difficult,\" according to FFXnow. Metro's release says about 70% of the region's jobs are within a half-mile of a Metro station or bus stop. The budget is a proposal; nothing has been adopted.",
+      "next": "Metro plans to open public comment with an online survey on January 16, 2027, hold public hearings in February, and have its board adopt a final budget in April. Fiscal year 2028 begins July 1, 2027.",
+      "matters": "If you commute by Metro to class, work or an internship in the region, fares are proposed to rise under both paths, and service could be cut under one of them. It is also a real example of budgeting under uncertainty, with several governments each waiting on the others, which is useful to understand for public-sector and consulting work.",
+      "verified": "Official source (Metro news release, read in full) + FFXnow article read in full",
+      "background": false,
+      "sources": [
+        { "name": "FFXnow", "date": "Dec 21", "url": "https://www.ffxnow.com/2026/12/21/n-va-leaders-fear-state-might-not-commit-to-dmv-moves-metro-funding-in-time/" },
+        { "name": "Metro (WMATA) news release", "date": "Dec 10", "url": "https://www.wmata.com/news/general-manager-s-proposed-fy2028-budget-outlines-two-starkly-di.html" }
+      ]
+    },
+    {
+      "section": "Data and fraud detection",
+      "headline": "Background: HHS reports at least $42 billion in Medicare savings from stopping improper payments",
+      "happened": "On Friday, December 18, the Department of Health and Human Services (HHS) released an analysis saying that work to recover overpayments and stop improper billing produced at least $42 billion in Medicare savings in fiscal year 2025. That is up from $26 billion the year before. The analysis comes from the department's Office of the Assistant Secretary for Planning and Evaluation and uses estimates from the Centers for Medicare and Medicaid Services (CMS). Government Executive reported on it on December 21.",
+      "details": "The analysis breaks the total into parts. About $5.9 billion was money actually returned to Medicare. About $3.2 billion was improper claims denied before payment, and $7.3 billion was kept through payment reviews and audits. The largest part, about $25 billion, is projected: an estimate of future payments avoided by revoking billing privileges, suspending payments and deactivating billing access.\n\nAbout $22.3 billion of the savings is tied to actions involving eight medical equipment suppliers. HHS says CMS identified suppliers that used stolen Medicare identifiers to bill for equipment they never delivered. CMS reported about $22 in savings for every $1 of program-integrity funding, compared with $15 the year before, and funding rose 5% to $1.9 billion.\n\n\"Recovering money matters. Stopping improper payments before the money leaves Medicare is as critical,\" said Casey Mulligan, HHS chief economist and chief regulatory officer.",
+      "context": "Program integrity is the work of making sure a government program pays only valid claims. More than half of the $42 billion is a projection of payments that would have been made, not money counted in hand, and HHS's own release separates the two. The figures are the department's own estimates; the pages read do not include an outside review of them. Government Executive reports that CMS has been testing whether artificial intelligence can help people reduce fraud, waste and abuse, and that the wider crackdown is disputed: California sued the administration on Thursday over a freeze of about $2.26 billion in Medicaid funding. The summary page of the analysis was read; the full PDF was not.",
+      "matters": "Finding suspicious billing patterns in very large sets of claims is data analytics work, the kind MIS graduates do at health agencies, insurers, consulting firms and the contractors that support CMS. The split between money recovered and money projected is also a good lesson in reading a headline number carefully before repeating it.",
+      "verified": "Official sources (HHS press release read in full; ASPE issue brief summary page read in full, full PDF not read) + Government Executive article read in full",
+      "background": true,
+      "sources": [
+        { "name": "Department of Health and Human Services", "date": "Dec 18", "url": "https://www.hhs.gov/press-room/hhs-reports-42-billion-medicare-savings-improper-payments.html" },
+        { "name": "HHS Office of the Assistant Secretary for Planning and Evaluation", "date": "Dec 18", "url": "https://aspe.hhs.gov/reports/medicare-integrity-program-2025" },
+        { "name": "Government Executive", "date": "Dec 21", "url": "https://www.govexec.com/technology/2026/12/hhs-claims-over-42-billion-fiscal-2025-medicare-savings/417941/" }
+      ]
+    }
+  ],
+  "lookInto": [
+    { "text": "Term to learn: the 8(a) program. Read the short description at the end of the SBA release and be ready to explain set-aside and sole-source in one sentence each.", "url": "https://legacy.sba.gov/article/2026/12/21/sba-terminates-111-8a-firms-suspends-250-firms-sole-source-contracting-due-noncompliance" },
+    { "text": "Term to learn: CMMC, the Defense Department's cybersecurity certification for contractors. This December 9 article explains the program and a lawsuit over the pause in outside audits. It is older background from one outlet, so treat it as reading, not as today's news.", "url": "https://www.nextgov.com/cybersecurity/2026/12/cyber-auditor-sues-pentagon-over-pause-cmmc-audit-requirements/417657/" },
+    { "text": "If you ride Metro, note January 16, 2027, when the public comment survey on fares and service is due to open.", "url": "https://www.wmata.com/news/general-manager-s-proposed-fy2028-budget-outlines-two-starkly-di.html" }
+  ],
+  "leftOut": "Left out because only one outlet was read or the original document was not opened: the Senate ending its year without confirming a national cyber director (it also rests partly on an unnamed source), an Old Dominion University report that Virginia's economy is growing at its slowest rate since the pandemic, the Amentum and Leidos contest over a NORAD contract, sole-source awards to Akamai, a Defense Department chip foundry contract, and Monday's stock market report. Left out because the page was blocked: a report that S&P Global cut Nvidia's credit rating. Left out as too old: a December 9 lawsuit over the Pentagon's pause of CMMC audits (linked above as background reading only). The Associated Press business page, the Education Department press page, the Defense Department contracts page and two local news sites would not open. No new George Mason, internship-market or official economic data story dated December 21 or 22 was found."
 }]</script>
+<script id="rdata" type="application/json">[]</script>
 <script>
 (function () {
   var days = [];
@@ -507,6 +618,78 @@
   newer.onclick = function () { if (at > 0) show(at - 1); };
   latest.onclick = function () { show(0); };
   show(0);
+
+  // My Research tab (only shown when there is research to show).
+  var research = [];
+  try { research = JSON.parse(document.getElementById('rdata').textContent) || []; } catch (e) { research = []; }
+  research.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+  var tabs = document.getElementById('tabs');
+  var tabNews = document.getElementById('tabNews');
+  var tabResearch = document.getElementById('tabResearch');
+  var newsView = document.getElementById('newsView');
+  var researchView = document.getElementById('researchView');
+  var newsTitle = document.title;
+  var newsDateline = document.getElementById('dateline').textContent;
+
+  function entry(r, open) {
+    var d = el('details', 'entry');
+    if (open) d.open = true;
+    var s = el('summary');
+    s.appendChild(el('div', 'kicker', (r.kind || 'Research') + ' \u00b7 ' + (r.dateLong || r.date)));
+    s.appendChild(el('h2', null, r.title));
+    if (r.summary) s.appendChild(el('p', 'sum', r.summary));
+    s.appendChild(el('div', 'hint', 'Click to open'));
+    d.appendChild(s);
+    var inner = el('div', 'inner');
+    (r.sections || []).forEach(function (sec) {
+      if (sec.heading) inner.appendChild(el('h3', null, sec.heading));
+      if (sec.text) String(sec.text).split(/\n\s*\n/).forEach(function (para) { inner.appendChild(el('p', null, para.trim())); });
+      if (sec.points && sec.points.length) {
+        var list = el(sec.numbered ? 'ol' : 'ul');
+        sec.points.forEach(function (t) { list.appendChild(el('li', null, t)); });
+        inner.appendChild(list);
+      }
+    });
+    var srcs = (r.sources || []).filter(function (x) { return safeUrl(x.url); });
+    if (srcs.length) {
+      var line = el('div', 'sources');
+      line.appendChild(document.createTextNode('Sources: '));
+      srcs.forEach(function (x, i) {
+        if (i) line.appendChild(document.createTextNode(' \u00b7 '));
+        line.appendChild(link(x.name, x.url));
+      });
+      inner.appendChild(line);
+    }
+    d.appendChild(inner);
+    return d;
+  }
+
+  function tab(which) {
+    var r = which === 'research';
+    newsView.hidden = r;
+    researchView.hidden = !r;
+    tabNews.className = r ? '' : 'on';
+    tabResearch.className = r ? 'on' : '';
+    if (r) {
+      newsTitle = document.title;
+      newsDateline = document.getElementById('dateline').textContent;
+      document.title = 'The Daily Briefing \u2013 My Research';
+      document.getElementById('dateline').textContent = 'My Research';
+    } else {
+      document.title = newsTitle;
+      document.getElementById('dateline').textContent = newsDateline;
+    }
+    window.scrollTo(0, 0);
+  }
+
+  if (research.length) {
+    tabs.hidden = false;
+    var holder = document.getElementById('research');
+    research.forEach(function (r, i) { holder.appendChild(entry(r, i === 0)); });
+    tabNews.onclick = function () { tab('news'); };
+    tabResearch.onclick = function () { tab('research'); };
+    if (location.hash === '#research') tab('research');
+  }
 })();
 </script>
 </body>
